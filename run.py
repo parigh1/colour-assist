@@ -8,7 +8,7 @@ from src.colors import cluster
 from src.describe import describe
 from src.load import load_image
 from src.naming import name_colour
-from src.roi import get_pixels
+from src.roi import get_pixels, load_model
 
 
 def process(path):
@@ -28,6 +28,11 @@ def main():
 
     files = sorted(p for p in folder.iterdir()
                    if p.is_file() and p.suffix.lower() in config.EXTENSIONS)
+
+    if config.ROI_METHOD == "u2netp":
+        start = time.perf_counter()
+        load_model()
+        print(f"Model loaded in {time.perf_counter() - start:.3f}s")
 
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
