@@ -39,3 +39,17 @@ Chosen: grabcut + hsv. The 15-photo result favouring anchors did not hold.
 | 20 | grey and white saturation cutoff 20 | 21/28 | yes, 1 photo gain |
 
 Labels accept several names per object, so scores are not comparable with exp01-12.
+
+## M5 (40 tune photos, cloud Linux)
+
+"Wrong" means a confident wrong answer. New scoring counts hedged and justified retake answers.
+
+| Exp | Change | Correct | Hedged correct | Justified retake | Wrong |
+|---|---|---|---|---|---|
+| 21 | none | 29 | 0 | 0 | 11 |
+| 22 | quality gate | 29 | 0 | 2 | 9 |
+| 23 | gate + hedge 10/5 (chosen) | 26 | 5 | 2 | 7 |
+| 24 | gate + hedge 15/10 | 25 | 6 | 2 | 7 |
+| 25 | gate + hedge 25/15 | 23 | 9 | 2 | 6 |
+
+The dark and blur thresholds rest on one example each.

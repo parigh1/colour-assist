@@ -3,10 +3,11 @@ import statistics
 import time
 from pathlib import Path
 
-from evaluate import PATTERN, read
+from evaluate import judge, read
 from run import process
 from src import config
 
+GOOD = ("correct", "hedged correct", "retake justified")
 RUNS = {
     "baseline": {},
     "grayworld": {"CORRECTION": "grayworld"},
@@ -34,9 +35,9 @@ def main():
         right, times = set(), []
         for name, label in labels.items():
             start = time.perf_counter()
-            found = PATTERN.search(process(Path(args.input) / name).lower())
+            response = process(Path(args.input) / name)
             times.append(time.perf_counter() - start)
-            if found and found.group(1) in label["accepted_colors"].split("|"):
+            if judge(response, label["accepted_colors"]) in GOOD:
                 right.add(name)
         base = right if base is None else base
         print(f"{run_name:10} {len(right)}/{len(labels)}  gained {len(right - base)}  "

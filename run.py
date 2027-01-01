@@ -8,15 +8,21 @@ from src.colors import cluster
 from src.correct import correct
 from src.describe import describe
 from src.load import load_image
-from src.naming import name_colour
+from src.naming import name_colour, second_guess
+from src.quality import check
 from src.roi import get_pixels, is_patterned, load_model
 
 
 def process(path):
     rgb = load_image(path)
+    problem = check(rgb) if config.QUALITY_GATE else None
+    if problem:
+        return problem
     pixels = correct(get_pixels(rgb), rgb)
     patterned = config.PATTERN_CHECK and is_patterned(rgb)
-    return describe([(name_colour(c), share) for c, share in cluster(pixels)], patterned)
+    clusters = cluster(pixels)
+    other = second_guess(clusters[0][0]) if config.HEDGE else None
+    return describe([(name_colour(c), share) for c, share in clusters], patterned, other)
 
 
 def main():

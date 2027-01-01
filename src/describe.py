@@ -1,7 +1,7 @@
 from . import config
 
 
-def describe(named, patterned=False):
+def describe(named, patterned=False, other=None):
     totals = {}
     for name, share in named:
         totals[name] = totals.get(name, 0) + share
@@ -9,6 +9,8 @@ def describe(named, patterned=False):
 
     first, share = ranked[0]
     if len(ranked) == 1 or share >= config.SOLID_MIN:
+        if other and other != first:
+            return f"{first.capitalize()} or {other}."
         return f"{first.capitalize()}."
 
     second, second_share = ranked[1]

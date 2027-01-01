@@ -34,6 +34,17 @@ def _by_anchor(rgb):
     return NAMES[int(np.argmin(deltaE_ciede2000(lab[None, :], LAB)))]
 
 
+def second_guess(rgb):
+    name = name_colour(rgb)
+    hsv = cv2.cvtColor(np.uint8([[rgb]]), cv2.COLOR_RGB2HSV)[0, 0].astype(int)
+    for ds, dv in ((0, -config.HEDGE_V), (0, config.HEDGE_V), (-config.HEDGE_S, 0), (config.HEDGE_S, 0)):
+        moved = np.clip(hsv + (0, ds, dv), 0, 255).astype(np.uint8)
+        other = name_colour(cv2.cvtColor(moved[None, None], cv2.COLOR_HSV2RGB)[0, 0])
+        if other != name:
+            return other
+    return None
+
+
 def name_colour(rgb):
     if config.NAMING_METHOD == "anchors":
         return _by_anchor(rgb)

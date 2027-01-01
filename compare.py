@@ -4,7 +4,7 @@ import statistics
 import time
 from pathlib import Path
 
-from evaluate import PATTERN, read
+from evaluate import judge, read
 from run import process
 from src import config
 
@@ -24,8 +24,8 @@ def main():
                 start = time.perf_counter()
                 response = process(Path(args.input) / name)
                 times.append(time.perf_counter() - start)
-                found = PATTERN.search(response.lower())
-                correct += bool(found and found.group(1) in label["accepted_colors"].split("|"))
+                correct += judge(response, label["accepted_colors"]) in (
+                    "correct", "hedged correct", "retake justified")
                 rows.append([name, response])
             print(f"{roi:8} {naming:8} {correct}/{len(labels)}  "
                   f"median {statistics.median(times):.3f}s  worst {max(times):.3f}s")
