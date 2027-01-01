@@ -4,7 +4,7 @@ MAX_SIDE = 320
 SEED = 0
 
 ROI_METHOD = "grabcut"       # centre, grabcut, u2netp
-NAMING_METHOD = "anchors"    # hsv, anchors
+NAMING_METHOD = "hsv"        # hsv, anchors
 CENTRE_FRACTION = 0.5
 
 KMEANS_K = 3
