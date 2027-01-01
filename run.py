@@ -29,10 +29,10 @@ def main():
     files = sorted(p for p in folder.iterdir()
                    if p.is_file() and p.suffix.lower() in config.EXTENSIONS)
 
+    start = time.perf_counter()
     if config.ROI_METHOD == "u2netp":
-        start = time.perf_counter()
         load_model()
-        print(f"Model loaded in {time.perf_counter() - start:.3f}s")
+    print(f"Model load: {time.perf_counter() - start:.3f}s")
 
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
