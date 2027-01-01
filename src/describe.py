@@ -1,7 +1,7 @@
 from . import config
 
 
-def describe(named):
+def describe(named, patterned=False):
     totals = {}
     for name, share in named:
         totals[name] = totals.get(name, 0) + share
@@ -12,6 +12,8 @@ def describe(named):
         return f"{first.capitalize()}."
 
     second, second_share = ranked[1]
+    if patterned and second_share >= config.PATTERN_MIN_SECOND:
+        return f"Patterned, mainly {first} and {second}."
     if share >= config.ACCENT_MAIN_MIN and config.ACCENT_MIN <= second_share <= config.ACCENT_MAX:
         return f"Mostly {first} with some {second}."
     if second_share >= config.SECOND_MIN:

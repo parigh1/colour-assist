@@ -24,3 +24,18 @@ Times come from one run and include first-call start-up costs.
 | 12 | u2netp | anchors | 12/30 |
 
 Chosen: grabcut + hsv. The 15-photo result favouring anchors did not hold.
+
+## M4: one change at a time (28 tune photos, grabcut + hsv, cloud Linux)
+
+| Exp | Change | Correct | Kept |
+|---|---|---|---|
+| 13 | baseline | 20/28 | |
+| 14 | gray world | 18/28 | no |
+| 15 | damped Shades-of-Gray | 19/28 | no |
+| 16 | glare filter | 20/28 | no, no gain |
+| 17 | k=5 with shade merging | 19/28 | no |
+| 18 | pattern wording | 20/28 | no, false "patterned" on a plain tee |
+| 19 | maroon cutoff 100 | 20/28 | no, no gain |
+| 20 | grey and white saturation cutoff 20 | 21/28 | yes, 1 photo gain |
+
+Labels accept several names per object, so scores are not comparable with exp01-12.

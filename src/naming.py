@@ -50,7 +50,7 @@ def name_colour(rgb):
     if h < 15 or h >= 345:
         if s < 130 and v > 180:
             return "pink"
-        return "maroon" if v < 140 else "red"
+        return "maroon" if v < config.MAROON_MAX_V else "red"
     if h < 45:
         if v < 170:
             return "brown"

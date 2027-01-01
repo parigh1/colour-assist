@@ -52,6 +52,13 @@ def _u2netp(rgb):
     return out > config.MASK_THRESHOLD
 
 
+def is_patterned(rgb):
+    h, w = rgb.shape[:2]
+    centre = rgb[h // 4:h - h // 4, w // 4:w - w // 4]
+    edges = cv2.Canny(cv2.cvtColor(centre, cv2.COLOR_RGB2GRAY), 50, 150)
+    return (edges > 0).mean() >= config.PATTERN_MIN_EDGES
+
+
 def get_pixels(rgb):
     if config.ROI_METHOD == "centre":
         return _centre(rgb)

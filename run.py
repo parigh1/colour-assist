@@ -5,15 +5,18 @@ from pathlib import Path
 
 from src import config
 from src.colors import cluster
+from src.correct import correct
 from src.describe import describe
 from src.load import load_image
 from src.naming import name_colour
-from src.roi import get_pixels, load_model
+from src.roi import get_pixels, is_patterned, load_model
 
 
 def process(path):
-    pixels = get_pixels(load_image(path))
-    return describe([(name_colour(c), share) for c, share in cluster(pixels)])
+    rgb = load_image(path)
+    pixels = correct(get_pixels(rgb), rgb)
+    patterned = config.PATTERN_CHECK and is_patterned(rgb)
+    return describe([(name_colour(c), share) for c, share in cluster(pixels)], patterned)
 
 
 def main():
