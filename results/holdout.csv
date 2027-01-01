@@ -1,0 +1,18 @@
+image,response,time_taken_seconds
+blue_deo_indoor_shade.jpg,Blue and navy blue.,0.283
+blue_deo_sunlight.jpg,Blue and navy blue.,0.223
+bourbon_silver_indoor.jpg,Grey and black.,0.425
+bourbon_silver_sunlight.jpg,Grey and white.,0.313
+brown_door_daylight.jpg,Maroon.,0.410
+facewash_coral_daylight.jpg,Red.,0.174
+fire_reel_red_daylight.jpg,Red.,0.238
+hp_book_sunlight_handheld.jpg,Brown and grey.,0.254
+hp_book_white_bg.jpg,Mostly grey with some black.,0.202
+hp_book_wood_bg.jpg,Navy blue.,0.320
+kurkure_chutney_lime_indoor.jpg,Mostly yellow with some green.,0.283
+kurkure_chutney_lime_sunlight.jpg,Yellow.,0.266
+kurkure_chutney_very_dark.jpg,Too dark. Try brighter light.,0.067
+navypolo2_daylight_wood.jpg,Navy blue.,0.321
+pink_bucket_indoor_shade.jpg,Mostly pink with some red.,0.234
+pink_bucket_sunlight_shadow.jpg,Pink and red.,0.184
+switchboard_white_indoor.jpg,White.,0.312
