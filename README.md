@@ -53,7 +53,7 @@ Scoring accepts several colour names per object, so some answers counted as corr
     make_table.py     build the test results table
     src/              pipeline stages and settings
     data/             tuning photos, holdout photos, labels
-    models/           u2netp, used only for the object-detection comparison
+    models/           u2netp, used only for the foreground mask comparison
     docs/             experiment log
     results/          test results
 
