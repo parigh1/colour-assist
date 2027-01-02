@@ -1,4 +1,4 @@
-# All values are untested starting points.
+# Thresholds chosen on a small set of tuning photos.
 EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp", ".heic"}
 MAX_SIDE = 320
 SEED = 0
